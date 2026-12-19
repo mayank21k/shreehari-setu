@@ -4,7 +4,7 @@ const TEMP_PIN='123456';let PICK=null,PIN='';
 function loginView(){PICK=null;PIN='';$('#login').hidden=false;$('#app').hidden=true;
  $('#login').innerHTML=`<div class="lc"><img class="lg0" src="assets/logo.png" alt=""><h1>શ્રીહરિ સેતુ</h1><p>તમારું મંદિર પસંદ કરો</p>
  <div class="tiles">${D.mandirs.map(m=>`<button class="tile" data-v="${esc(m.city)}" onclick="pick(this.dataset.v)"><b>${esc(m.city)}</b><small>${esc(m.mahant)}</small></button>`).join('')}
- <button class="tile gl" data-v="*" onclick="pick('*')"><b>મુખ્ય કચેરી</b><small>બધા મંદિરનો ડેટા</small></button></div></div>`}
+ <button class="tile gl" data-v="*" onclick="pick('*')"><b>મુખ્ય કમિટી</b><small>બધા મંદિરનો ડેટા</small></button></div></div>`}
 function pick(v){PICK=v;PIN='';padView()}
 function padView(sh){const k=[1,2,3,4,5,6,7,8,9,'',0,'⌫'];
  $('#login').innerHTML=`<div class="lc"><img class="lg0" src="assets/logo.png" alt="" style="width:80px"><h1>${PICK==='*'?'મુખ્ય કચેરી':esc(PICK)}</h1><p>તમારો 6 અંકનો PIN નાખો</p>
